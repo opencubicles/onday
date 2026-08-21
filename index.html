@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>OnDay — Deliver When It Matters</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: "#ff5a36",
+            paper: "#f7f6f2"
+          },
+          boxShadow: {
+            soft: "0 30px 80px rgba(0,0,0,.10)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    .display {
+      letter-spacing: -0.085em;
+      line-height: .88;
+    }
+
+    .mono {
+      font-family:
+        ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        Monaco,
+        Consolas,
+        monospace;
+    }
+
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .toast {
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all .25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 15px;
+      top: 35px;
+      bottom: -20px;
+      width: 1px;
+      background: #deddd7;
+    }
+
+    .last-item .timeline-line {
+      display: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #ff5a36 !important;
+      box-shadow: 0 0 0 3px rgba(255,90,54,.10);
+    }
+  </style>
+</head>
+
+
+<body class="bg-paper text-[#111]">
+
+
+<!-- ============================================================
+     APP SHELL
+============================================================ -->
+
+<div id="app">
+
+
+  <!-- ==========================================================
+       NAV
+  =========================================================== -->
+
+  <header class="border-b border-black/10 bg-paper sticky top-0 z-50">
+
+    <div class="max-w-6xl mx-auto px-5 h-[76px]
+                flex items-center justify-between">
+
+      <button
+        onclick="showPage('home')"
+        class="text-[26px] font-black tracking-[-.09em]"
+      >
+        on<span class="text-orange">day</span>
+      </button>
+
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold">
+
+        <button
+          onclick="showPage('home')"
+          class="hover:text-orange transition"
+        >
+          How it works
+        </button>
+
+        <button
+          onclick="showPage('business')"
+          class="hover:text-orange transition"
+        >
+          For Business
+        </button>
+
+        <button
+          onclick="showPage('track')"
+          class="hover:text-orange transition"
+        >
+          Track
+        </button>
+
+        <button
+          onclick="showPage('book')"
+          class="bg-black text-white px-4 py-2.5 rounded-xl
+                 hover:bg-orange transition"
+        >
+          Book a delivery
+        </button>
+
+      </nav>
+
+
+      <button
+        onclick="showPage('book')"
+        class="md:hidden bg-black text-white px-4 py-2.5
+               rounded-xl text-sm font-bold"
+      >
+        Book
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- ==========================================================
+       HOME
+  =========================================================== -->
+
+  <main id="page-home" class="page active">
+
+    <!-- HERO -->
+
+    <section class="max-w-6xl mx-auto px-5 pt-24 pb-24">
+
+      <div class="max-w-5xl">
+
+        <div
+          class="inline-flex items-center gap-2
+                 bg-black text-white rounded-full
+                 px-3 py-2 text-[11px]
+                 font-black tracking-widest uppercase"
+        >
+          <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+          Date-based logistics
+        </div>
+
+
+        <h1
+          class="display text-[66px] sm:text-[84px] md:text-[115px]
+                 font-black mt-8"
+        >
+          Don't deliver fast.<br>
+
+          Deliver
+          <span class="text-orange">
+            on the day.
+          </span>
+        </h1>
+
+
+        <p
+          class="text-xl md:text-2xl leading-relaxed
+                 text-black/60 max-w-3xl mt-10"
+        >
+          Send a parcel from anywhere in India.
+          Choose the <strong class="text-black">date and time</strong>
+          you want it delivered in NCR.
+          We'll take care of the rest.
+        </p>
+
+
+        <div class="flex flex-col sm:flex-row gap-3 mt-8">
+
+          <button
+            onclick="showPage('book')"
+            class="bg-orange text-white font-black
+                   px-6 py-4 rounded-xl
+                   hover:opacity-90 transition"
+          >
+            Schedule a delivery →
+          </button>
+
+          <button
+            onclick="showPage('track')"
+            class="border border-black px-6 py-4
+                   rounded-xl font-bold
+                   hover:bg-black hover:text-white transition"
+          >
+            Track a parcel
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BIG IDEA -->
+
+    <section class="border-y border-black/10">
+
+      <div class="max-w-6xl mx-auto px-5 py-24">
+
+        <h2
+          class="display text-5xl md:text-7xl
+                 font-black max-w-5xl"
+        >
+          Why should a birthday gift
+          arrive three days early?
+        </h2>
+
+        <p
+          class="text-lg md:text-xl text-black/55
+                 leading-relaxed max-w-3xl mt-8"
+        >
+          Logistics has spent decades optimizing for
+          <strong class="text-black">faster delivery.</strong>
+          But sometimes fast is the wrong answer.
+          OnDay lets you decide exactly when something should arrive.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- HOW -->
+
+    <section class="max-w-6xl mx-auto px-5 py-24">
+
+      <div class="text-orange text-xs font-black
+                  tracking-widest uppercase">
+        How it works
+      </div>
+
+      <h2
+        class="display text-5xl md:text-7xl
+               font-black max-w-4xl mt-5"
+      >
+        We separate the journey
+        from the moment it arrives.
+      </h2>
+
+
+      <div class="grid md:grid-cols-4 gap-4 mt-14">
+
+        <div class="bg-white border border-black/10
+                    rounded-2xl p-6 min-h-[230px]">
+
+          <div class="text-orange text-xs font-black">
+            01 / BOOK
+          </div>
+
+          <h3 class="font-black text-2xl mt-14">
+            Choose when.
+          </h3>
+
+          <p class="text-black/50 mt-3 leading-relaxed">
+            Tell us where it should ultimately go
+            and exactly when it should arrive.
+          </p>
+
+        </div>
+
+
+        <div class="bg-white border border-black/10
+                    rounded-2xl p-6 min-h-[230px]">
+
+          <div class="text-orange text-xs font-black">
+            02 / SHIP
+          </div>
+
+          <h3 class="font-black text-2xl mt-14">
+            Copy your address.
+          </h3>
+
+          <p class="text-black/50 mt-3 leading-relaxed">
+            We generate a unique OnDay receiving address
+            and tracking number.
+          </p>
+
+        </div>
+
+
+        <div class="bg-white border border-black/10
+                    rounded-2xl p-6 min-h-[230px]">
+
+          <div class="text-orange text-xs font-black">
+            03 / HOLD
+          </div>
+
+          <h3 class="font-black text-2xl mt-14">
+            We wait.
+          </h3>
+
+          <p class="text-black/50 mt-3 leading-relaxed">
+            Your parcel reaches our NCR hub and stays
+            securely held until the chosen date.
+          </p>
+
+        </div>
+
+
+        <div class="bg-white border border-black/10
+                    rounded-2xl p-6 min-h-[230px]">
+
+          <div class="text-orange text-xs font-black">
+            04 / DELIVER
+          </div>
+
+          <h3 class="font-black text-2xl mt-14">
+            On the day.
+          </h3>
+
+          <p class="text-black/50 mt-3 leading-relaxed">
+            We release it for local delivery
+            during your selected time window.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- STATEMENT -->
+
+    <section class="max-w-6xl mx-auto px-5">
+
+      <div class="bg-black text-white
+                  rounded-3xl p-10 md:p-16">
+
+        <h2
+          class="display text-5xl md:text-7xl
+                 font-black max-w-5xl"
+        >
+          Send it whenever you want.
+
+          Tell us
+          <span class="text-orange">
+            when you want them to get it.
+          </span>
+        </h2>
+
+      </div>
+
+    </section>
+
+
+    <!-- USE CASES -->
+
+    <section class="max-w-6xl mx-auto px-5 py-24">
+
+      <div class="text-orange text-xs font-black
+                  tracking-widest uppercase">
+        Built for moments
+      </div>
+
+      <h2
+        class="display text-5xl md:text-7xl
+               font-black max-w-4xl mt-5"
+      >
+        The things that shouldn't
+        arrive too early.
+      </h2>
+
+
+      <div class="grid md:grid-cols-2 gap-4 mt-14">
+
+        <div class="bg-white border border-black/10
+                    rounded-2xl p-8">
+
+          <div class="text-3xl">🎂</div>
+
+          <h3 class="text-3xl font-black mt-7">
+            Birthdays
+          </h3>
+
+          <p class="text-black/55 mt-4 leading-relaxed">
+            Send the gift days in advance.
+            They'll receive it on their birthday.
+          </p>
+
+        </div>
+
+
+        <div class="bg-white border border-black/10
+                    rounded-2xl p-8">
+
+          <div class="text-3xl">💍</div>
+
+          <h3 class="text-3xl font-black mt-7">
+            Anniversaries
+          </h3>
+
+          <p class="text-black/55 mt-4 leading-relaxed">
+            Schedule the surprise instead of
+            hoping a courier gets the timing right.
+          </p>
+
+        </div>
+
+
+        <div class="bg-white border border-black/10
+                    rounded-2xl p-8">
+
+          <div class="text-3xl">🎁</div>
+
+          <h3 class="text-3xl font-black mt-7">
+            Festivals
+          </h3>
+
+          <p class="text-black/55 mt-4 leading-relaxed">
+            Rakhi, Diwali, weddings and every
+            important day in between.
+          </p>
+
+        </div>
+
+
+        <div class="bg-white border border-black/10
+                    rounded-2xl p-8">
+
+          <div class="text-3xl">📅</div>
+
+          <h3 class="text-3xl font-black mt-7">
+            Just because
+          </h3>
+
+          <p class="text-black/55 mt-4 leading-relaxed">
+            Sometimes you simply know
+            when someone should receive something.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       BOOKING PAGE
+  =========================================================== -->
+
+  <main id="page-book" class="page">
+
+    <section class="max-w-6xl mx-auto px-5 py-16">
+
+      <button
+        onclick="showPage('home')"
+        class="text-sm font-bold text-black/50 hover:text-black"
+      >
+        ← Back
+      </button>
+
+
+      <div class="grid lg:grid-cols-5 gap-12 mt-10">
+
+        <!-- LEFT -->
+
+        <div class="lg:col-span-2 lg:sticky lg:top-28 self-start">
+
+          <div class="text-orange text-xs font-black
+                      tracking-widest uppercase">
+            New delivery
+          </div>
+
+          <h1
+            class="display text-6xl md:text-7xl
+                   font-black mt-5"
+          >
+            Choose<br>
+            <span class="text-orange">when.</span>
+          </h1>
+
+          <p class="text-lg text-black/55
+                    leading-relaxed mt-7">
+            First tell us where the parcel ultimately needs
+            to go. We'll generate a unique address for you
+            to ship it to.
+          </p>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <div class="lg:col-span-3">
+
+          <form
+            id="bookingForm"
+            class="bg-white rounded-3xl
+                   border border-black/10
+                   shadow-soft p-6 md:p-9"
+          >
+
+            <!-- DESTINATION -->
+
+            <div>
+
+              <h2 class="text-2xl font-black">
+                Where should it ultimately go?
+              </h2>
+
+              <p class="text-sm text-black/45 mt-2">
+                This is the recipient's actual address.
+                You will ship the parcel to an OnDay address we generate.
+              </p>
+
+
+              <div class="mt-6">
+
+                <label class="text-xs font-black uppercase
+                              tracking-wide text-black/50">
+                  Recipient name
+                </label>
+
+                <input
+                  name="recipient"
+                  required
+                  placeholder="Full name"
+                  class="mt-2 w-full border border-black/15
+                         rounded-xl px-4 py-3.5"
+                />
+
+              </div>
+
+
+              <div class="mt-4">
+
+                <label class="text-xs font-black uppercase
+                              tracking-wide text-black/50">
+                  Final delivery address
+                </label>
+
+                <textarea
+                  name="destination"
+                  required
+                  rows="4"
+                  placeholder="House / Flat, Street, Sector, Area, City, State, PIN"
+                  class="mt-2 w-full border border-black/15
+                         rounded-xl px-4 py-3.5 resize-none"
+                ></textarea>
+
+              </div>
+
+
+              <div class="grid sm:grid-cols-2 gap-4 mt-4">
+
+                <div>
+
+                  <label class="text-xs font-black uppercase
+                                tracking-wide text-black/50">
+                    PIN code
+                  </label>
+
+                  <input
+                    name="pin"
+                    required
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    placeholder="122018"
+                    class="mt-2 w-full border border-black/15
+                           rounded-xl px-4 py-3.5"
+                  />
+
+                </div>
+
+
+                <div>
+
+                  <label class="text-xs font-black uppercase
+                                tracking-wide text-black/50">
+                    Recipient phone
+                  </label>
+
+                  <input
+                    name="phone"
+                    required
+                    type="tel"
+                    placeholder="+91"
+                    class="mt-2 w-full border border-black/15
+                           rounded-xl px-4 py-3.5"
+                  />
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="border-t border-black/10 mt-8 pt-8">
+
+              <h2 class="text-2xl font-black">
+                When should we deliver?
+              </h2>
+
+
+              <div class="grid sm:grid-cols-2 gap-4 mt-5">
+
+                <div>
+
+                  <label class="text-xs font-black uppercase
+                                tracking-wide text-black/50">
+                    Delivery date
+                  </label>
+
+                  <input
+                    id="deliveryDate"
+                    name="date"
+                    type="date"
+                    required
+                    class="mt-2 w-full border border-black/15
+                           rounded-xl px-4 py-3.5"
+                  />
+
+                </div>
+
+
+                <div>
+
+                  <label class="text-xs font-black uppercase
+                                tracking-wide text-black/50">
+                    Time window
+                  </label>
+
+                  <select
+                    name="window"
+                    required
+                    class="mt-2 w-full border border-black/15
+                           rounded-xl px-4 py-3.5 bg-white"
+                  >
+
+                    <option value="">
+                      Select window
+                    </option>
+
+                    <option>
+                      9:00 AM – 12:00 PM
+                    </option>
+
+                    <option>
+                      12:00 PM – 3:00 PM
+                    </option>
+
+                    <option>
+                      3:00 PM – 6:00 PM
+                    </option>
+
+                    <option>
+                      6:00 PM – 9:00 PM
+                    </option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- PACKAGE -->
+
+            <div class="border-t border-black/10
+                        mt-8 pt-8">
+
+              <h2 class="text-2xl font-black">
+                Parcel details
+              </h2>
+
+
+              <div class="grid sm:grid-cols-2 gap-4 mt-5">
+
+                <div>
+
+                  <label class="text-xs font-black uppercase
+                                tracking-wide text-black/50">
+                    Weight
+                  </label>
+
+                  <select
+                    name="weight"
+                    class="mt-2 w-full border border-black/15
+                           rounded-xl px-4 py-3.5 bg-white"
+                  >
+
+                    <option>Up to 500g</option>
+                    <option>500g – 1kg</option>
+                    <option>1kg – 2kg</option>
+                    <option>2kg – 5kg</option>
+                    <option>5kg+</option>
+
+                  </select>
+
+                </div>
+
+
+                <div>
+
+                  <label class="text-xs font-black uppercase
+                                tracking-wide text-black/50">
+                    What's inside?
+                  </label>
+
+                  <input
+                    name="contents"
+                    placeholder="Gift, documents, clothing..."
+                    class="mt-2 w-full border border-black/15
+                           rounded-xl px-4 py-3.5"
+                  />
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- IMPORTANT NOTICE -->
+
+            <div
+              class="bg-[#f7f6f2] rounded-2xl
+                     p-5 mt-8"
+            >
+
+              <div class="font-black">
+                You'll get a unique shipping address
+              </div>
+
+              <p class="text-sm text-black/50
+                        mt-2 leading-relaxed">
+                After booking, OnDay generates a unique
+                receiving address and tracking number.
+                Copy the address onto your courier booking.
+              </p>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+              type="submit"
+              class="w-full bg-orange text-white
+                     font-black py-4 rounded-xl
+                     mt-7 hover:opacity-90 transition"
+            >
+              Generate my shipping address →
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       CONFIRMATION PAGE
+  =========================================================== -->
+
+  <main id="page-confirmation" class="page">
+
+    <section class="max-w-4xl mx-auto px-5 py-16">
+
+      <div class="text-center">
+
+        <div
+          class="w-16 h-16 bg-green-100 text-green-700
+                 rounded-full mx-auto flex items-center
+                 justify-center text-2xl"
+        >
+          ✓
+        </div>
+
+        <div class="text-orange text-xs font-black
+                    tracking-widest uppercase mt-7">
+          Booking created
+        </div>
+
+        <h1
+          class="display text-6xl md:text-8xl
+                 font-black mt-5"
+        >
+          You're all set.
+        </h1>
+
+        <p class="text-lg text-black/55 mt-6">
+          Send your parcel to the OnDay address below.
+          We'll take care of the rest.
+        </p>
+
+      </div>
+
+
+      <!-- TRACKING -->
+
+      <div
+        class="bg-black text-white rounded-3xl
+               p-7 md:p-9 mt-12"
+      >
+
+        <div class="text-white/40 text-xs
+                    font-black tracking-widest uppercase">
+          Your OnDay tracking number
+        </div>
+
+        <div class="flex flex-col sm:flex-row
+                    sm:items-center justify-between gap-4 mt-3">
+
+          <div
+            id="trackingNumber"
+            class="mono text-3xl md:text-4xl
+                   font-black text-orange"
+          >
+            OD-000000
+          </div>
+
+          <button
+            onclick="copyTracking()"
+            class="border border-white/20
+                   px-4 py-3 rounded-xl
+                   text-sm font-bold hover:bg-white/10"
+          >
+            Copy tracking number
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- SHIPPING ADDRESS -->
+
+      <div
+        class="bg-white border border-black/10
+               rounded-3xl p-7 md:p-9 mt-5"
+      >
+
+        <div class="flex items-start justify-between gap-5">
+
+          <div>
+
+            <div class="text-orange text-xs
+                        font-black tracking-widest uppercase">
+              Ship your parcel to
+            </div>
+
+            <h2 class="text-2xl md:text-3xl
+                       font-black mt-3">
+              Your OnDay receiving address
+            </h2>
+
+          </div>
+
+          <div
+            class="hidden sm:block bg-orange/10
+                   text-orange px-3 py-2 rounded-lg
+                   text-xs font-black"
+          >
+            COPY & USE
+          </div>
+
+        </div>
+
+
+        <div
+          id="generatedAddress"
+          class="mono text-sm md:text-base
+                 leading-8 bg-[#f7f6f2]
+                 rounded-2xl p-5 mt-7 whitespace-pre-line"
+        ></div>
+
+
+        <button
+          onclick="copyAddress()"
+          class="w-full bg-black text-white
+                 py-4 rounded-xl mt-4
+                 font-black hover:bg-orange transition"
+        >
+          Copy shipping address
+        </button>
+
+
+        <div
+          class="border-t border-black/10
+                 mt-7 pt-7"
+        >
+
+          <p class="text-sm text-black/45 leading-relaxed">
+
+            <strong class="text-black">
+              Important:
+            </strong>
+
+            Use this exact address when booking your
+            courier shipment. The unique OnDay code
+            helps us automatically map your parcel
+            to this booking.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- DELIVERY SUMMARY -->
+
+      <div
+        class="grid sm:grid-cols-3 gap-3 mt-5"
+      >
+
+        <div
+          class="bg-white border border-black/10
+                 rounded-2xl p-5"
+        >
+
+          <div class="text-xs font-black
+                      uppercase text-black/40">
+            Deliver on
+          </div>
+
+          <div
+            id="confirmationDate"
+            class="font-black text-lg mt-2"
+          >
+            —
+          </div>
+
+        </div>
+
+
+        <div
+          class="bg-white border border-black/10
+                 rounded-2xl p-5"
+        >
+
+          <div class="text-xs font-black
+                      uppercase text-black/40">
+            Time window
+          </div>
+
+          <div
+            id="confirmationWindow"
+            class="font-black text-lg mt-2"
+          >
+            —
+          </div>
+
+        </div>
+
+
+        <div
+          class="bg-white border border-black/10
+                 rounded-2xl p-5"
+        >
+
+          <div class="text-xs font-black
+                      uppercase text-black/40">
+            Destination
+          </div>
+
+          <div
+            id="confirmationPin"
+            class="font-black text-lg mt-2"
+          >
+            —
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="flex flex-col sm:flex-row
+                  justify-center gap-3 mt-8">
+
+        <button
+          onclick="showPage('track')"
+          class="bg-orange text-white
+                 px-6 py-4 rounded-xl
+                 font-black"
+        >
+          Track my parcel →
+        </button>
+
+        <button
+          onclick="showPage('home')"
+          class="border border-black
+                 px-6 py-4 rounded-xl
+                 font-bold"
+        >
+          Back to OnDay
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       TRACKING PAGE
+  =========================================================== -->
+
+  <main id="page-track" class="page">
+
+    <section class="max-w-3xl mx-auto px-5 py-20">
+
+      <div class="text-center">
+
+        <div class="text-orange text-xs
+                    font-black tracking-widest uppercase">
+          Shipment tracking
+        </div>
+
+        <h1
+          class="display text-6xl md:text-8xl
+                 font-black mt-5"
+        >
+          Where is it?
+        </h1>
+
+        <p class="text-lg text-black/50 mt-6">
+          Enter your OnDay tracking number.
+        </p>
+
+      </div>
+
+
+      <div class="bg-white border border-black/10
+                  rounded-3xl p-6 md:p-8 mt-12">
+
+        <div class="flex flex-col sm:flex-row gap-3">
+
+          <input
+            id="trackingInput"
+            placeholder="e.g. OD-48291IN"
+            class="flex-1 border border-black/15
+                   rounded-xl px-5 py-4
+                   mono uppercase"
+          />
+
+          <button
+            onclick="trackParcel()"
+            class="bg-black text-white
+                   px-6 py-4 rounded-xl
+                   font-black hover:bg-orange transition"
+          >
+            Track
+          </button>
+
+        </div>
+
+        <p
+          id="trackingError"
+          class="hidden text-red-500 text-sm mt-3"
+        >
+          Please enter a valid OnDay tracking number.
+        </p>
+
+      </div>
+
+
+      <!-- TRACKING RESULT -->
+
+      <div
+        id="trackingResult"
+        class="hidden mt-7"
+      >
+
+        <div class="bg-white border border-black/10
+                    rounded-3xl p-7">
+
+          <div class="flex items-center
+                      justify-between gap-4">
+
+            <div>
+
+              <div class="text-xs font-black
+                          tracking-widest uppercase
+                          text-black/40">
+                Tracking
+              </div>
+
+              <div
+                id="trackedNumber"
+                class="mono text-xl font-black mt-1"
+              >
+                OD-000000
+              </div>
+
+            </div>
+
+            <div
+              class="bg-green-100 text-green-700
+                     px-3 py-2 rounded-lg
+                     text-xs font-black"
+            >
+              SCHEDULED
+            </div>
+
+          </div>
+
+
+          <div class="mt-10">
+
+            <!-- EVENT 1 -->
+
+            <div class="relative flex gap-5 pb-8">
+
+              <div
+                class="w-8 h-8 rounded-full
+                       bg-green-100 text-green-700
+                       flex items-center justify-center
+                       font-black text-sm z-10"
+              >
+                ✓
+              </div>
+
+              <div>
+
+                <div class="font-black">
+                  Booking created
+                </div>
+
+                <div class="text-sm text-black/45 mt-1">
+                  Your OnDay delivery has been scheduled.
+                </div>
+
+              </div>
+
+              <div
+                class="absolute left-[15px]
+                       top-[35px] bottom-0
+                       w-px bg-black/10"
+              ></div>
+
+            </div>
+
+
+            <!-- EVENT 2 -->
+
+            <div class="relative flex gap-5 pb-8">
+
+              <div
+                class="w-8 h-8 rounded-full
+                       bg-green-100 text-green-700
+                       flex items-center justify-center
+                       font-black text-sm z-10"
+              >
+                ✓
+              </div>
+
+              <div>
+
+                <div class="font-black">
+                  Waiting for parcel
+                </div>
+
+                <div class="text-sm text-black/45 mt-1">
+                  Ship your parcel to the OnDay receiving address.
+                </div>
+
+              </div>
+
+              <div
+                class="absolute left-[15px]
+                       top-[35px] bottom-0
+                       w-px bg-black/10"
+              ></div>
+
+            </div>
+
+
+            <!-- EVENT 3 -->
+
+            <div class="relative flex gap-5 pb-8">
+
+              <div
+                class="w-8 h-8 rounded-full
+                       bg-orange/10 text-orange
+                       flex items-center justify-center
+                       font-black text-sm z-10"
+              >
+                →
+              </div>
+
+              <div>
+
+                <div class="font-black">
+                  Scheduled delivery
+                </div>
+
+                <div
+                  id="trackedDelivery"
+                  class="text-sm text-black/45 mt-1"
+                >
+                  Your selected date and time.
+                </div>
+
+              </div>
+
+              <div
+                class="absolute left-[15px]
+                       top-[35px] bottom-0
+                       w-px bg-black/10"
+              ></div>
+
+            </div>
+
+
+            <!-- EVENT 4 -->
+
+            <div class="relative flex gap-5">
+
+              <div
+                class="w-8 h-8 rounded-full
+                       bg-black/5 text-black/25
+                       flex items-center justify-center
+                       font-black text-sm z-10"
+              >
+                ○
+              </div>
+
+              <div>
+
+                <div class="font-black text-black/40">
+                  Out for delivery
+                </div>
+
+                <div class="text-sm text-black/35 mt-1">
+                  We'll release the parcel for local delivery
+                  at the appropriate time.
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       BUSINESS PAGE
+  =========================================================== -->
+
+  <main id="page-business" class="page">
+
+    <section class="max-w-6xl mx-auto px-5 py-20">
+
+      <div class="max-w-5xl">
+
+        <div class="text-orange text-xs
+                    font-black tracking-widest uppercase">
+          OnDay for Business
+        </div>
+
+        <h1
+          class="display text-6xl md:text-[100px]
+                 font-black mt-6"
+        >
+          Let your customers
+          choose <span class="text-orange">when.</span>
+        </h1>
+
+        <p
+          class="text-xl md:text-2xl
+                 text-black/55 leading-relaxed
+                 max-w-3xl mt-10"
+        >
+          Add date-based delivery to your D2C checkout.
+          OnDay handles destination receiving, holding,
+          scheduling and final-mile delivery.
+        </p>
+
+      </div>
+
+
+      <!-- API -->
+
+      <div id="api" class="mt-24">
+
+        <div class="text-orange text-xs
+                    font-black tracking-widest uppercase">
+          OnDay API
+        </div>
+
+        <h2
+          class="display text-5xl md:text-7xl
+                 font-black mt-5 max-w-4xl"
+        >
+          Logistics infrastructure,
+          as an API.
+        </h2>
+
+        <p class="text-lg text-black/50
+                  max-w-2xl mt-6 leading-relaxed">
+          Give customers a delivery date picker,
+          generate unique receiving addresses,
+          create shipments and track everything
+          through one API.
+        </p>
+
+
+        <!-- API CODE -->
+
+        <div
+          class="bg-black text-white rounded-2xl
+                 overflow-hidden mt-12"
+        >
+
+          <div
+            class="px-5 py-3 border-b border-white/10
+                   text-xs text-white/40 mono"
+          >
+            POST /v1/shipments
+          </div>
+
+          <pre
+            class="p-6 overflow-x-auto
+                   text-sm leading-7 mono"
+          ><code>{
+  <span class="text-orange-400">"destination"</span>: {
+    <span class="text-orange-400">"name"</span>: <span class="text-green-400">"Aarav Sharma"</span>,
+    <span class="text-orange-400">"address"</span>: <span class="text-green-400">"Golf Course Road, Gurgaon"</span>,
+    <span class="text-orange-400">"pincode"</span>: <span class="text-green-400">"122018"</span>
+  },
+
+  <span class="text-orange-400">"delivery"</span>: {
+    <span class="text-orange-400">"date"</span>: <span class="text-green-400">"2026-09-15"</span>,
+    <span class="text-orange-400">"window"</span>: <span class="text-green-400">"17:00-20:00"</span>
+  }
+}</code></pre>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-3 gap-4 mt-6">
+
+          <div
+            class="bg-white border border-black/10
+                   rounded-2xl p-6"
+          >
+            <h3 class="font-black text-xl">
+              Date picker
+            </h3>
+
+            <p class="text-sm text-black/50
+                      leading-relaxed mt-3">
+              Let customers select a future delivery date
+              directly at checkout.
+            </p>
+          </div>
+
+
+          <div
+            class="bg-white border border-black/10
+                   rounded-2xl p-6"
+          >
+            <h3 class="font-black text-xl">
+              Unique address
+            </h3>
+
+            <p class="text-sm text-black/50
+                      leading-relaxed mt-3">
+              Generate a destination receiving address
+              mapped to each customer order.
+            </p>
+          </div>
+
+
+          <div
+            class="bg-white border border-black/10
+                   rounded-2xl p-6"
+          >
+            <h3 class="font-black text-xl">
+              Tracking API
+            </h3>
+
+            <p class="text-sm text-black/50
+                      leading-relaxed mt-3">
+              Give merchants and customers real-time
+              shipment visibility.
+            </p>
+          </div>
+
+
+          <div
+            class="bg-white border border-black/10
+                   rounded-2xl p-6"
+          >
+            <h3 class="font-black text-xl">
+              Webhooks
+            </h3>
+
+            <p class="text-sm text-black/50
+                      leading-relaxed mt-3">
+              Shipment received, stored, scheduled,
+              released, delivered and exception events.
+            </p>
+          </div>
+
+
+          <div
+            class="bg-white border border-black/10
+                   rounded-2xl p-6"
+          >
+            <h3 class="font-black text-xl">
+              Shopify
+            </h3>
+
+            <p class="text-sm text-black/50
+                      leading-relaxed mt-3">
+              Add OnDay delivery options directly
+              to a D2C storefront checkout.
+            </p>
+          </div>
+
+
+          <div
+            class="bg-white border border-black/10
+                   rounded-2xl p-6"
+          >
+            <h3 class="font-black text-xl">
+              Rescheduling
+            </h3>
+
+            <p class="text-sm text-black/50
+                      leading-relaxed mt-3">
+              Let customers change their delivery
+              window when circumstances change.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CTA -->
+
+      <div
+        class="bg-black text-white rounded-3xl
+               p-10 md:p-16 mt-24"
+      >
+
+        <h2
+          class="display text-5xl md:text-7xl
+                 font-black max-w-4xl"
+        >
+          Make your checkout
+          understand <span class="text-orange">time.</span>
+        </h2>
+
+        <button
+          onclick="showToast('Thanks! We will get in touch.')"
+          class="bg-orange text-white
+                 px-6 py-4 rounded-xl
+                 font-black mt-8"
+        >
+          Talk to OnDay →
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       FOOTER
+  =========================================================== -->
+
+  <footer class="border-t border-black/10">
+
+    <div
+      class="max-w-6xl mx-auto px-5 py-8
+             flex flex-col md:flex-row
+             justify-between gap-3
+             text-sm text-black/40"
+    >
+
+      <div class="font-black text-black">
+        on<span class="text-orange">day</span>
+      </div>
+
+      <div>
+        Date-based logistics · Anywhere in India → NCR
+      </div>
+
+    </div>
+
+  </footer>
+
+
+</div>
+
+
+<!-- ============================================================
+     TOAST
+============================================================= -->
+
+<div
+  id="toast"
+  class="toast fixed bottom-6 left-1/2
+         -translate-x-1/2 z-[100]
+         bg-black text-white
+         px-5 py-3 rounded-xl
+         text-sm font-bold shadow-xl"
+>
+  Copied!
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================= -->
+
+<script>
+
+  /* =========================================================
+     STATE
+  ========================================================= */
+
+  let booking = null;
+
+
+  /* =========================================================
+     PAGE ROUTING
+  ========================================================= */
+
+  function showPage(page) {
+
+    document
+      .querySelectorAll(".page")
+      .forEach(el => el.classList.remove("active"));
+
+    const target =
+      document.getElementById("page-" + page);
+
+    if (target) {
+      target.classList.add("active");
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+
+  /* =========================================================
+     DATE MINIMUM
+  ========================================================= */
+
+  const dateInput =
+    document.getElementById("deliveryDate");
+
+  if (dateInput) {
+
+    const today = new Date();
+
+    today.setMinutes(
+      today.getMinutes() -
+      today.getTimezoneOffset()
+    );
+
+    dateInput.min =
+      today.toISOString().split("T")[0];
+
+  }
+
+
+  /* =========================================================
+     GENERATE TRACKING NUMBER
+  ========================================================= */
+
+  function generateTrackingNumber() {
+
+    const number =
+      Math.floor(
+        10000 + Math.random() * 89999
+      );
+
+    return "OD-" + number + "IN";
+
+  }
+
+
+  /* =========================================================
+     GENERATE UNIQUE RECEIVING ADDRESS
+  ========================================================= */
+
+  function generateReceivingAddress(tracking, pin) {
+
+    /*
+      Prototype only.
+
+      Production version should allocate an actual
+      unique routing identifier from the backend.
+
+      The important concept is:
+
+      ONDAY CODE -> BOOKING -> ORIGINAL ADDRESS
+    */
+
+    const code =
+      tracking.replace("OD-", "");
+
+    return `OnDay Receiving Hub
+House ${code}
+Sector 18
+Gurugram, Haryana 122015
+India
+
+Reference: ${tracking}`;
+
+  }
+
+
+  /* =========================================================
+     BOOKING FORM
+  ========================================================= */
+
+  document
+    .getElementById("bookingForm")
+    .addEventListener("submit", function(e) {
+
+      e.preventDefault();
+
+      const formData =
+        new FormData(this);
+
+      const tracking =
+        generateTrackingNumber();
+
+      const pin =
+        formData.get("pin");
+
+      const receivingAddress =
+        generateReceivingAddress(
+          tracking,
+          pin
+        );
+
+
+      booking = {
+
+        tracking,
+
+        recipient:
+          formData.get("recipient"),
+
+        destination:
+          formData.get("destination"),
+
+        pin,
+
+        phone:
+          formData.get("phone"),
+
+        date:
+          formData.get("date"),
+
+        window:
+          formData.get("window"),
+
+        weight:
+          formData.get("weight"),
+
+        contents:
+          formData.get("contents"),
+
+        receivingAddress
+
+      };
+
+
+      /* Save prototype booking */
+
+      localStorage.setItem(
+        "ondayBooking",
+        JSON.stringify(booking)
+      );
+
+
+      /* Populate confirmation */
+
+      document
+        .getElementById("trackingNumber")
+        .textContent =
+        booking.tracking;
+
+
+      document
+        .getElementById("generatedAddress")
+        .textContent =
+        booking.receivingAddress;
+
+
+      document
+        .getElementById("confirmationDate")
+        .textContent =
+        formatDate(booking.date);
+
+
+      document
+        .getElementById("confirmationWindow")
+        .textContent =
+        booking.window;
+
+
+      document
+        .getElementById("confirmationPin")
+        .textContent =
+        booking.pin;
+
+
+      document
+        .getElementById("trackingInput")
+        .value =
+        booking.tracking;
+
+
+      showPage("confirmation");
+
+    });
+
+
+  /* =========================================================
+     DATE FORMAT
+  ========================================================= */
+
+  function formatDate(dateString) {
+
+    if (!dateString)
+      return "—";
+
+    const date =
+      new Date(
+        dateString + "T00:00:00"
+      );
+
+    return date.toLocaleDateString(
+      "en-IN",
+      {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }
+    );
+
+  }
+
+
+  /* =========================================================
+     COPY ADDRESS
+  ========================================================= */
+
+  function copyAddress() {
+
+    if (!booking)
+      return;
+
+    navigator.clipboard.writeText(
+      booking.receivingAddress
+    );
+
+    showToast(
+      "OnDay shipping address copied"
+    );
+
+  }
+
+
+  /* =========================================================
+     COPY TRACKING
+  ========================================================= */
+
+  function copyTracking() {
+
+    if (!booking)
+      return;
+
+    navigator.clipboard.writeText(
+      booking.tracking
+    );
+
+    showToast(
+      "Tracking number copied"
+    );
+
+  }
+
+
+  /* =========================================================
+     TRACK PARCEL
+  ========================================================= */
+
+  function trackParcel() {
+
+    const input =
+      document
+        .getElementById("trackingInput")
+        .value
+        .trim()
+        .toUpperCase();
+
+    const error =
+      document.getElementById(
+        "trackingError"
+      );
+
+    const result =
+      document.getElementById(
+        "trackingResult"
+      );
+
+
+    const saved =
+      localStorage.getItem(
+        "ondayBooking"
+      );
+
+
+    if (!input) {
+
+      error.classList.remove(
+        "hidden"
+      );
+
+      result.classList.add(
+        "hidden"
+      );
+
+      return;
+
+    }
+
+
+    error.classList.add(
+      "hidden"
+    );
+
+
+    /*
+      Prototype behaviour:
+      show saved booking if tracking number
+      matches. Otherwise show a demo state.
+    */
+
+    let data = null;
+
+
+    if (saved) {
+
+      const parsed =
+        JSON.parse(saved);
+
+      if (
+        parsed.tracking === input
+      ) {
+        data = parsed;
+      }
+
+    }
+
+
+    if (!data) {
+
+      data = {
+
+        tracking: input,
+
+        date:
+          booking?.date || null,
+
+        window:
+          booking?.window ||
+          "Selected delivery window"
+
+      };
+
+    }
+
+
+    document
+      .getElementById(
+        "trackedNumber"
+      )
+      .textContent =
+      data.tracking;
+
+
+    document
+      .getElementById(
+        "trackedDelivery"
+      )
+      .textContent =
+      data.date
+        ? `Scheduled for ${formatDate(data.date)} · ${data.window}`
+        : "Your selected delivery date and time.";
+
+    result.classList.remove(
+      "hidden"
+    );
+
+  }
+
+
+  /* =========================================================
+     TOAST
+  ========================================================= */
+
+  let toastTimer;
+
+  function showToast(message) {
+
+    const toast =
+      document.getElementById(
+        "toast"
+      );
+
+    toast.textContent =
+      message;
+
+    toast.classList.add(
+      "show"
+    );
+
+    clearTimeout(
+      toastTimer
+    );
+
+    toastTimer =
+      setTimeout(() => {
+
+        toast.classList.remove(
+          "show"
+        );
+
+      }, 2200);
+
+  }
+
+
+  /* =========================================================
+     LOAD EXISTING BOOKING
+  ========================================================= */
+
+  const existing =
+    localStorage.getItem(
+      "ondayBooking"
+    );
+
+
+  if (existing) {
+
+    try {
+
+      booking =
+        JSON.parse(existing);
+
+      document
+        .getElementById(
+          "trackingInput"
+        )
+        .value =
+        booking.tracking;
+
+    } catch(e) {
+
+      console.log(
+        "No existing booking"
+      );
+
+    }
+
+  }
+
+</script>
+
+</body>
+</html>
